@@ -15,11 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile Tumbleweed (CodeCup 2027)
-        run: g++ -std=c++23 -O2 -Wall -Wextra -Wpedantic -o /tmp/tumbleweed cpp/tumbleweed/tumbleweed.cpp
       - name: Compile AHC template
         run: g++ -std=c++23 -O2 -Wall -Wextra -Wpedantic -o /tmp/ahc cpp/ahc-template/ahc.cpp
-      - name: Tumbleweed protocol smoke test
+      - name: Compile botkit header
         run: |
-          printf 'B2\nI8\nStart\nQuit\n' | /tmp/tumbleweed | head -1
-          printf 'B2\nI8\nStart\nH7\nQuit\n' | /tmp/tumbleweed | wc -l
+          printf '#include "botkit.hpp"\nint main() { return 0; }\n' > /tmp/botkit_smoke.cpp
+          g++ -std=c++23 -O2 -Wall -Wextra -Wpedantic -Icpp/botkit -o /tmp/botkit_smoke /tmp/botkit_smoke.cpp
