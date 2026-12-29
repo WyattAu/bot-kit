@@ -4,6 +4,9 @@
 [cargo-vet]
 version = "0.10"
 
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
 [[exemptions.atomic-waker]]
 version = "1.1.2"
 criteria = "safe-to-deploy"
@@ -18,10 +21,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.bytes]]
 version = "1.12.1"
-criteria = "safe-to-deploy"
-
-[[exemptions.form_urlencoded]]
-version = "1.2.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.futures-core]]
@@ -154,10 +153,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.syn]]
 version = "3.0.9"
-criteria = "safe-to-deploy"
-
-[[exemptions.sync_wrapper]]
-version = "1.0.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.tokio]]
